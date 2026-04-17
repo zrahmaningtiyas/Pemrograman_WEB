@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineTix - Web Tiket Bioskop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <div class="brand">CineTix</div>
+        <small>Pesan tiket bioskop online</small>
+      </div>
+      <div class="step-text" id="stepLabel">Step 1 / 5</div>
+    </div>
+
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <span class="hero-badge">Web Tiket Bioskop - Tugas Kuliah</span>
+        <h1>Pesan Tiket Bioskop Lebih Praktis</h1>
+        <p>Pilih film dulu, lanjut ke studio dan jam tayang, pilih kursi, bayar, lalu dapatkan e-ticket.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goTo('screen-film', 1)">Mulai Pesan</button>
+        </div>
+      </div>
+
+      <div class="grid menu-grid">
+        <div class="card menu-card">
+          <div class="menu-icon">🎬</div>
+          <h4>Sedang Tayang</h4>
+          <p>Pilih film favoritmu hari ini.</p>
+        </div>
+        <div class="card menu-card">
+          <div class="menu-icon">🪑</div>
+          <h4>Pilih Kursi</h4>
+          <p>Tentukan posisi duduk terbaik.</p>
+        </div>
+        <div class="card menu-card">
+          <div class="menu-icon">🎟️</div>
+          <h4>E-Ticket</h4>
+          <p>Tiket langsung keluar setelah bayar.</p>
+        </div>
+      </div>
+
+      <div class="card promo-card">
+        <h3>Promo Hari Ini</h3>
+        <p>Booking lebih cepat, pilih jadwal favorit, dan simpan e-ticket langsung dari web bioskop ini.</p>
+        <button class="btn btn-soft" onclick="goTo('screen-film', 1)">Lihat Film Sekarang</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-film">
+      <h2 class="section-title">Pilih Film</h2>
+      <p class="section-subtitle">Pilih salah satu film yang sedang tayang.</p>
+      <div class="grid movie-grid" id="movieGrid"></div>
+    </section>
+
+    <section class="screen" id="screen-studio">
+      <h2 class="section-title">Pilih Studio & Jadwal</h2>
+      <p class="section-subtitle">Setelah pilih film, lanjut ke studio dan jam tayang.</p>
+
+      <div class="card selected-movie">
+        <img id="studioPoster" src="images/home-sweet-loan.jpg" alt="Poster film">
+        <div>
+          <div style="font-size:18px;font-weight:700;color:#6f4349;" id="studioMovieTitle">Home Sweet Loan</div>
+          <div style="color:#9d7f7f;font-size:13px;margin-top:5px;" id="studioMovieMeta">Drama • 112 menit</div>
+          <div class="badge">Film Terpilih</div>
+        </div>
+      </div>
+
+      <div class="label">Pilih Tanggal</div>
+      <div class="date-scroll" id="dateScroll"></div>
+
+      <div class="label">Pilih Studio</div>
+      <div class="chips" id="studioChips"></div>
+
+      <div class="label">Pilih Jam Tayang</div>
+      <div class="chips" id="timeChips"></div>
+
+      <button class="btn btn-primary btn-block" onclick="goTo('screen-seat', 2)">Lanjut Pilih Kursi</button>
+    </section>
+
+    <section class="screen" id="screen-seat">
+      <h2 class="section-title">Pilih Kursi</h2>
+      <p class="section-subtitle">Klik kursi yang masih tersedia.</p>
+
+      <div class="seat-legend">
+        <span class="available">Tersedia</span>
+        <span class="selected">Dipilih</span>
+        <span class="booked">Terjual</span>
+      </div>
+
+      <div class="stage">Layar Bioskop</div>
+      <div class="seats" id="seatMap"></div>
+
+      <button class="btn btn-primary btn-block" onclick="nextToCheckout()">Lanjut ke Ringkasan</button>
+    </section>
+
+    <section class="screen" id="screen-checkout">
+      <h2 class="section-title">Ringkasan & Pembayaran</h2>
+      <p class="section-subtitle">Cek detail pesanan dan pilih metode pembayaran.</p>
+
+      <div class="card summary-card">
+        <div class="summary-row"><span>Film</span><strong id="sumMovie">-</strong></div>
+        <div class="summary-row"><span>Studio</span><strong id="sumStudio">-</strong></div>
+        <div class="summary-row"><span>Jadwal</span><strong id="sumTime">-</strong></div>
+        <div class="summary-row"><span>Kursi</span><strong id="sumSeats">-</strong></div>
+        <div class="summary-row"><span>Harga / kursi</span><strong id="sumPrice">Rp0</strong></div>
+        <div class="summary-row"><span>Tanggal</span><strong id="sumDate">-</strong></div>
+        <div class="summary-total"><span>Total</span><span id="sumTotal">Rp0</span></div>
+      </div>
+
+      <div class="label">Metode Pembayaran</div>
+      <div class="card pay-card">
+        <div class="methods" id="paymentMethods"></div>
+      </div>
+
+      <div class="card payment-info-card">
+        <div style="font-weight:700; color:#7c4a52; margin-bottom:8px;">Detail Pembayaran</div>
+        <div id="paymentDetail" class="payment-detail">
+          Pilih metode pembayaran terlebih dahulu.
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="payNow()">Bayar Sekarang</button>
+    </section>
+
+    <section class="screen" id="screen-ticket">
+      <h2 class="section-title">E-Ticket</h2>
+      <p class="section-subtitle">Pembayaran berhasil. Simpan tiket ini.</p>
+
+      <div class="card ticket-card">
+        <div class="ticket-header">
+          <img id="ticketPoster" src="images/home-sweet-loan.jpg" alt="Poster film">
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#6f4349;" id="ticketMovie">Home Sweet Loan</div>
+            <div style="font-size:13px;color:#9d7f7f;margin-top:6px;">Tunjukkan tiket ini saat masuk bioskop.</div>
+            <div class="booking-code" id="bookingCode">BOOKING CODE: CTX-000001</div>
+            <div class="ticket-date" id="ticketDate">Tanggal: -</div>
+          </div>
+        </div>
+
+        <div id="realQr"></div>
+
+        <div class="ticket-grid">
+          <div class="ticket-item"><small>Studio</small><strong id="ticketStudio">Studio 1</strong></div>
+          <div class="ticket-item"><small>Jadwal</small><strong id="ticketTime">13:00</strong></div>
+          <div class="ticket-item"><small>Kursi</small><strong id="ticketSeats">A1</strong></div>
+          <div class="ticket-item"><small>Pembayaran</small><strong id="ticketPayment">E-Wallet</strong></div>
+          <div class="ticket-item"><small>Total Bayar</small><strong id="ticketTotal">Rp0</strong></div>
+          <div class="ticket-item"><small>Tanggal</small><strong id="ticketDateBox">-</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-nav">
+      <button class="nav-btn active" onclick="goTo('screen-home', 0)">Home</button>
+      <button class="nav-btn" onclick="goTo('screen-film', 1)">Film</button>
+      <button class="nav-btn" onclick="goTo('screen-studio', 2)">Studio</button>
+      <button class="nav-btn" onclick="goTo('screen-seat', 3)">Kursi</button>
+      <button class="nav-btn" onclick="goTo('screen-checkout', 4)">Bayar</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
